@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FindBack</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>FindBack</h1>
+        <p>Smart Lost & Found Tracker</p>
+    </header>
+
+    <!-- Dashboard -->
+    <div class="dashboard">
+        <div class="card">
+            <h3>Total Reports</h3>
+            <h2 id="totalCount">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Lost</h3>
+            <h2 id="lostCount">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Found</h3>
+            <h2 id="foundCount">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Recovered</h3>
+            <h2 id="recoveredCount">0</h2>
+        </div>
+    </div>
+
+    <!-- Item form -->
+    <form id="itemForm">
+        <h2 id="formTitle">Report an Item</h2>
+
+        <input type="hidden" id="itemId">
+
+        <input type="text" id="itemName"
+            placeholder="Item name" required>
+
+        <textarea id="description"
+            placeholder="Description"></textarea>
+
+        <input type="text" id="location"
+            placeholder="Location" required>
+
+        <input type="text" id="reportedBy"
+            placeholder="Reported by" required>
+
+        <select id="status">
+            <option value="Lost">Lost</option>
+            <option value="Found">Found</option>
+            <option value="Recovered">Recovered</option>
+        </select>
+
+        <button type="submit">Save Item</button>
+        <button type="reset">Clear</button>
+    </form>
+
+    <!-- Search and filter -->
+    <div class="filters">
+        <input type="text" id="search"
+            placeholder="Search items">
+
+        <select id="filter">
+            <option value="All">All Items</option>
+            <option value="Lost">Lost</option>
+            <option value="Found">Found</option>
+            <option value="Recovered">Recovered</option>
+        </select>
+    </div>
+
+    <!-- Item records -->
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Item</th>
+                <th>Description</th>
+                <th>Location</th>
+                <th>Reported By</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody id="itemTable"></tbody>
+    </table>
+
+</body>
+</html>
