@@ -4,17 +4,15 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f1f5f9;
     margin: 0;
     padding: 25px;
     color: #1e293b;
 }
 
 header {
-    background: #172554;
+    background: #3f7a04c7;
     color: white;
     padding: 25px;
-    border-radius: 10px;
     margin-bottom: 20px;
 }
 
@@ -30,10 +28,10 @@ header h1, header p {
 }
 
 .card {
-    background: white;
+    color: white;
+    background: rgb(152, 127, 203);
     padding: 15px;
     text-align: center;
-    border-radius: 10px;
     box-shadow: 0 2px 6px #00000010;
 }
 
@@ -42,21 +40,20 @@ header h1, header p {
 }
 
 #lostCount {
-    color: #dc2626;
+    color: #ff0000;
 }
 
 #foundCount {
-    color: #d97706;
+    color: #09ff00;
 }
 
 #recoveredCount {
-    color: #16a34a;
+    color: #000000;
 }
 
 form {
     background: white;
     padding: 20px;
-    border-radius: 10px;
     margin-bottom: 20px;
 }
 
@@ -65,12 +62,11 @@ input, textarea, select {
     padding: 10px;
     margin-bottom: 10px;
     border: 1px solid #cbd5e1;
-    border-radius: 5px;
     font: inherit;
 }
 
 button {
-    background: #2563eb;
+    background: #db0aa0;
     color: white;
     border: none;
     padding: 10px 15px;
@@ -80,10 +76,19 @@ button {
 
 button:hover {
     opacity: 0.85;
+    background-color: white;
+    color: #000000;
+    border: 1px solid black;
 }
 
 button[type="reset"] {
-    background: #64748b;
+    background: #000000;
+    color: white;
+}
+
+button[type="reset"]:hover {
+    background: white;
+    color: black;
 }
 
 .filters {
