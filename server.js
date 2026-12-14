@@ -7,7 +7,6 @@ const app = express();
 app.use(express.json());
 app.use(express.static("public"));
 
-// CREATE - Report an item
 app.post("/api/items", async function (req, res) {
     try {
         const item = await Item.create(req.body);
@@ -17,7 +16,6 @@ app.post("/api/items", async function (req, res) {
     }
 });
 
-// READ - Get all items
 app.get("/api/items", async function (req, res) {
     try {
         const items = await Item.findAll();
@@ -27,7 +25,6 @@ app.get("/api/items", async function (req, res) {
     }
 });
 
-// UPDATE - Modify an item
 app.patch("/api/items/:id", async function (req, res) {
     try {
         const item = await Item.findByPk(req.params.id);
@@ -44,7 +41,6 @@ app.patch("/api/items/:id", async function (req, res) {
     }
 });
 
-// DELETE - Remove an item
 app.delete("/api/items/:id", async function (req, res) {
     try {
         const item = await Item.findByPk(req.params.id);
@@ -61,7 +57,6 @@ app.delete("/api/items/:id", async function (req, res) {
     }
 });
 
-// Start server
 async function start() {
     try {
         await sequelize.authenticate();

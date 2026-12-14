@@ -10,7 +10,6 @@ body {
     color: #1e293b;
 }
 
-/* Header */
 header {
     background: #172554;
     color: white;
@@ -23,7 +22,6 @@ header h1, header p {
     margin: 5px 0;
 }
 
-/* Dashboard */
 .dashboard {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -55,7 +53,6 @@ header h1, header p {
     color: #16a34a;
 }
 
-/* Form */
 form {
     background: white;
     padding: 20px;
@@ -89,7 +86,6 @@ button[type="reset"] {
     background: #64748b;
 }
 
-/* Search and filter */
 .filters {
     display: flex;
     gap: 15px;
@@ -99,7 +95,6 @@ button[type="reset"] {
     width: 180px;
 }
 
-/* Table */
 table {
     width: 100%;
     border-collapse: collapse;
@@ -130,7 +125,6 @@ tr:hover {
     background: #dc2626;
 }
 
-/* Mobile screen */
 @media (max-width: 768px) {
     .dashboard {
         grid-template-columns: repeat(2, 1fr);

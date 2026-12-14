@@ -3,7 +3,6 @@ const table = document.getElementById("itemTable");
 
 let items = [];
 
-// READ - Load all items
 async function loadItems() {
     const response = await fetch("/api/items");
     items = await response.json();
@@ -12,7 +11,6 @@ async function loadItems() {
     updateDashboard();
 }
 
-// Display records
 function displayItems() {
     table.textContent = "";
 
@@ -46,7 +44,6 @@ function displayItems() {
             row.appendChild(cell);
         });
 
-        // Action buttons
         const actions = document.createElement("td");
 
         const edit = document.createElement("button");
@@ -69,7 +66,6 @@ function displayItems() {
     });
 }
 
-// CREATE and UPDATE
 form.addEventListener("submit", async function (event) {
     event.preventDefault();
 
@@ -103,7 +99,6 @@ form.addEventListener("submit", async function (event) {
     loadItems();
 });
 
-// Fill form for editing
 function editItem(item) {
     document.getElementById("itemId").value = item.id;
     document.getElementById("itemName").value = item.item_name;
@@ -116,7 +111,6 @@ function editItem(item) {
     form.scrollIntoView({ behavior: "smooth" });
 }
 
-// DELETE - Remove an item
 async function deleteItem(id) {
     if (!confirm("Delete this item?")) {
         return;
@@ -135,7 +129,6 @@ async function deleteItem(id) {
     loadItems();
 }
 
-// Dashboard counts
 function updateDashboard() {
     document.getElementById("totalCount").textContent = items.length;
 
@@ -149,15 +142,12 @@ function updateDashboard() {
         items.filter(item => item.status === "Recovered").length;
 }
 
-// Reset edit mode
 form.addEventListener("reset", function () {
     document.getElementById("itemId").value = "";
     document.getElementById("formTitle").textContent = "Report an Item";
 });
 
-// Search and filter
 document.getElementById("search").addEventListener("input", displayItems);
 document.getElementById("filter").addEventListener("change", displayItems);
 
-// Initial loading
 loadItems();
